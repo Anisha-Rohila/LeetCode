@@ -1,8 +1,13 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        
-        sort(nums.begin(),nums.end());
-        return nums[nums.size()/2];
+        unordered_map<int,int>val;
+        for(int i=0;i<nums.size();i++){
+            val[nums[i]]++;
+            if(val[nums[i]]>nums.size()/2){
+                return nums[i];
+            }
+        }
+        return -1;
     }
 };
