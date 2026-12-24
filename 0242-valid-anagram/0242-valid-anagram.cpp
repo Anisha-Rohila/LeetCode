@@ -1,26 +1,13 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if(s.size()!=t.size()){
-            return false;
+        sort(s.begin(),s.end());
+        sort(t.begin(),t.end());
+        if(s==t){
+            return true;
         }
-        unordered_map<char,int>need;
-        unordered_map<char,int>have;
-        for(int i=0;i<s.size();i++){
-            have[s[i]]++;
+        else{
+             return false;
         }
-          for(int i=0;i<t.size();i++){
-            need[t[i]]++;
-        }
-        for(auto i:need){
-            char c=i.first;
-            int fneed=i.second;
-            int fhave=have[c];
-            if(fneed!=fhave){
-                return false;
-            }
-        }
-        return true;
-        
     }
 };
